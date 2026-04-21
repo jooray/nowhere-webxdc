@@ -1,16 +1,18 @@
 # nowhere-webxdc
 
-A [WebXDC](https://webxdc.org) packaging of the [nowhere](https://github.com/5t34k/nowhere) offline URL renderer — turns any Delta Chat group into a zero-server space for sharing messages, events, drops, and SVG art.
+A [WebXDC](https://webxdc.org) packaging of the [nowhere](https://github.com/5t34k/nowhere) offline URL renderer. Gives any [Delta Chat](https://delta.chat) group a tiny serverless space for messages, events, drops, and SVG art.
 
-## Why this is cool
+![nowhere-webxdc rendering a shared link next to Delta Chat](docs/screenshot.jpeg)
 
-**nowhere** is an unusual web app: the full site payload (text, SVG, event metadata, whatever) is base64url + DEFLATE encoded and stuffed into the URL fragment. Rendering is 100 % client-side — paste a `https://nowhr.xyz/s#…` link, and the page reconstructs itself from the hash. No database, no server state.
+## Why this is interesting
 
-That property makes it a natural fit for [WebXDC](https://webxdc.org), where apps run sandboxed **without internet access**. This wrapper bundles the nowhere renderer as a `.xdc` file you drop into a Delta Chat conversation. From then on:
+nowhere has an unusual trick: the full site payload (text, SVG, event metadata, whatever) is base64 + deflate + JSON stuffed into the URL fragment. Rendering is 100% client-side. Paste a `https://nowhr.xyz/s#…` link and the page reconstructs itself from the hash.
 
-- **Anyone in the chat can create a message or SVG art piece** — no signup, no account. The fragment becomes a Delta Chat status update; recipients see a normal message bubble they can tap to render locally.
-- **Every render is offline.** No tracking, no relays, no CDNs. Your chat is the only network involved.
-- **Links are portable.** The same fragment works at `nowhr.xyz/s#…` on the open web. You can share in the chat, or copy the link and paste anywhere.
+That property makes it a natural fit for [WebXDC](https://webxdc.org), where apps run sandboxed with internet access blocked at the WebView level. This wrapper bundles the nowhere renderer as a `.xdc` file you drop into a Delta Chat conversation. From then on:
+
+- Anyone in the chat can create a message or an SVG art piece inside the app. The fragment goes out as a Delta Chat status update, and everyone else sees a normal message bubble they can tap to render.
+- Every render happens locally. Your chat is the transport, and that's the only network involved.
+- Links are portable: the same fragment opens on `nowhr.xyz/s#…` in any browser, so you can share in chat or copy the URL and paste it wherever you like.
 
 ### What works offline (v1)
 
@@ -20,21 +22,22 @@ That property makes it a natural fit for [WebXDC](https://webxdc.org), where app
 | Art (SVG)   | full render + in-app composer    |
 | Event       | full details (no ticket buying)  |
 | Drop        | text / code                      |
-| Store / Forum / Petition / Fundraiser | "offline mode — action unavailable" fallback (these need a Nostr relay, which the sandbox blocks) |
+| Store / Forum / Petition / Fundraiser | "offline mode — action unavailable" fallback (they need a Nostr relay the sandbox blocks) |
 
 ## What's WebXDC and Delta Chat?
 
-- **[Delta Chat](https://delta.chat)** is a messenger that uses email (SMTP/IMAP) as its transport. No central server, no phone-number signup — any email account works. Chats are end-to-end encrypted.
-- **[WebXDC](https://webxdc.org)** is Delta Chat's spec for sandboxed mini-apps. A `.xdc` file is just a zip of static HTML/JS with a `manifest.toml` — Delta Chat opens it inside a WebView with no network access. Apps coordinate state by sending `sendUpdate(...)` payloads which ride over the same email transport as chat messages. It's a neat way to ship collaborative tools (polls, whiteboards, games, or in this case offline site renderers) without running a backend.
+[Delta Chat](https://delta.chat) is a messenger that uses email (SMTP/IMAP) as its transport. You sign in with any email account and chats are end-to-end encrypted. There is no central server to register with, and no phone number to hand over.
+
+[WebXDC](https://webxdc.org) is Delta Chat's spec for sandboxed mini-apps. A `.xdc` file is a zip of static HTML/JS plus a `manifest.toml`. Delta Chat opens it inside a WebView with the network disabled. Apps coordinate state via `sendUpdate(...)` payloads that travel over the same email transport as ordinary chat messages, which is how you get collaborative tools (polls, whiteboards, games, or in this case offline site renderers) without running a backend.
 
 ## Install & use
 
-1. Grab the latest `nowhere.xdc` from the [Releases](https://github.com/jooray/nowhere-webxdc/releases) page (or build it yourself — see below).
-2. In Delta Chat, open any chat and attach `nowhere.xdc` as a file. Send it.
+1. Grab the latest `nowhere.xdc` from the [Releases](https://github.com/jooray/nowhere-webxdc/releases) page. If you'd rather build from source, see below.
+2. In Delta Chat, open a chat, attach `nowhere.xdc` as a file, and send it.
 3. Tap the received file to open the app. Inside, you can:
-   - **Paste a `nowhr.xyz/s#…` link** — it renders locally.
-   - **Create a new message or SVG art** — fill in the form, hit *send to chat*, and it posts as a Delta Chat status update everyone else in the chat can tap to open.
-   - **Display / copy the link** — so you can share it outside Delta Chat too.
+   - Paste a `nowhr.xyz/s#…` link to render it locally.
+   - Fill out the message or SVG composer and hit *send to chat* — it posts as a Delta Chat status update that everyone else can tap to open.
+   - Toggle *display link* when you want the raw URL to copy out of the sandbox.
 
 ## Build from source
 
@@ -49,11 +52,7 @@ pnpm run build
 pnpm run dev
 ```
 
-### Requirements
-
-- Node 20+
-- pnpm 9+
-- `zip` (macOS/Linux has it; Windows → WSL)
+Needs Node 20+, pnpm 9+, and `zip` (macOS and Linux have it; on Windows use WSL).
 
 ### Updating the upstream
 
@@ -77,14 +76,18 @@ If upstream's `SitePage.svelte` has moved, the override in `patches/files/` may 
 
 ## How it works
 
-1. `scripts/build.sh` copies the override files from `patches/files/` into the upstream submodule — these trim `SitePage.svelte` to the four offline-only site types, add a WebXDC-aware share button, and add in-app create flows for Message and Art.
+1. `scripts/build.sh` copies the override files from `patches/files/` into the upstream submodule. These trim `SitePage.svelte` to the four offline-decodable site types, add a WebXDC-aware share button, and add the in-app Message and Art composers.
 2. `pnpm --filter @nowhere/web build` produces the static SvelteKit output.
-3. `scripts/postprocess.mjs` copies the build into `dist/`, injects a strict meta-CSP (`connect-src 'none'` as defence-in-depth against network calls sneaking in), adds `<script src="webxdc.js">`, and zips everything as `nowhere.xdc`.
-4. A trap reverts the upstream submodule so it stays clean.
+3. `scripts/postprocess.mjs` copies the build into `dist/`, injects a strict meta-CSP (with `connect-src 'none'` as defence-in-depth against stray network calls), adds `<script src="webxdc.js">` so the sandbox exposes `window.webxdc`, and zips everything as `nowhere.xdc`.
+4. A bash trap reverts the upstream submodule so it stays clean after the build finishes.
 
-No fork, no npm publish, no modifications committed to upstream.
+The upstream repo is never forked and nothing is published to npm. The wrapper is self-contained.
+
+## License
+
+AGPL-3.0-or-later, matching the upstream nowhere project. See `LICENSE`.
 
 ## Credits
 
 - Upstream app: [nowhere](https://github.com/5t34k/nowhere) by 5t34k.
-- WebXDC spec & Delta Chat: see [webxdc.org](https://webxdc.org) / [delta.chat](https://delta.chat).
+- WebXDC spec and Delta Chat: [webxdc.org](https://webxdc.org) and [delta.chat](https://delta.chat).
