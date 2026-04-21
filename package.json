@@ -1,0 +1,15 @@
+{
+  "name": "nowhere-webxdc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WebXDC packaging of the nowhere offline URL renderer for DeltaChat",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "build": "bash scripts/build.sh",
+    "dev": "bash scripts/dev.sh",
+    "clean": "rm -rf dist nowhere.xdc"
+  },
+  "devDependencies": {
+    "@webxdc/webxdc-dev": "^0.21.0"
+  }
+}

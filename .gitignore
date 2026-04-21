@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.xdc
+.DS_Store
+.webxdc-dev/
+package-lock.json
