@@ -2,6 +2,19 @@
 
 A [WebXDC](https://webxdc.org) packaging of the [nowhere](https://github.com/5t34k/nowhere) offline URL renderer. Gives any [Delta Chat](https://delta.chat) group a tiny serverless space for messages, events, drops, and SVG art.
 
+<!-- jooray-links:start -->
+### More from me
+
+**Related projects**
+
+- [d21poll](https://github.com/jooray/d21poll): plus and minus voting for chat groups, as a WebXDC app
+- [html-resource-embedder](https://github.com/jooray/html-resource-embedder): embed media, JS and CSS into one self-contained HTML file
+
+**Full project showcase:** [Nowhere for WebXDC in my project showcase](https://juraj.bednar.io/showcase/#MSG-02), or [all my projects](https://juraj.bednar.io/showcase/).
+
+I write about building things on [my blog](https://juraj.bednar.io/en/blog-en/). I also wrote a cypherpunk novel, [Tamers of Entropy](https://tamersofentropy.net/), and there is a [trailer](https://tamersofentropy.net/#trailer).
+<!-- jooray-links:end -->
+
 ![nowhere-webxdc rendering a shared link next to Delta Chat](docs/screenshot.jpeg)
 
 For a plain-language walkthrough of how nowhere, Delta Chat, and WebXDC fit together, [read this nowhere page](https://nowhr.xyz/s#jVTtctpWEB399VNc2h-JO0Y2xLGTTKdTfSAwYJvYxtTYpXuRZD6EdWUkCnLu6An6rw-QV8wj9KxIXM9kOtNfXHTP7p49e_Y-1OvLcdNebNyHt6s_0667-aOmTqXjHz8t1sOB_Hg9y2TseK2afXyz114t5fwHqlitWSqkoIa3DsdCJokge35LqWf8_nqaZUl6p_b3Y7WeLs1N_rQriqaKQ6GCQOjV0LhTorB0x6eL99Qa4Lg5NEwxqnh1pKTv4_fTH03TJBL9i64obIDOh8aeUEshY0EXza9nQVF7FSfSj1JBnc4Md9alfu8iN1W8JFerV8tQkHMgM7GWwDhz6p0CVlicGPcikWkWBne4swcMuQ8zfxoGQjFoLXNTFBUPrU_VusRPVIYiHh8l5z5VIG3u7BQV13iF8FXMobMsFWodm-IE6LxPdpWsMcfoOdSFOIVFltTNnoHQW12pHY4qjXcvpdQ1KDTCt12hL5a6noMbZx0N79HdDVIt1ERwK01IgnvqPXABtFj4kMefSqCZYhgH1UxV8SNGysVVYZdAWxZ-pgS112R7kPKsR_YNVCUnyUNu8i11aszvGz2yrqeyNMGBz8MfhOPfXOcFZzhjE_imWk4wf4es41EnL0sdPCFO9_tgriveCc_cBBLzJWspBbe5J8jNM5lwl4JpnXVLqoXFXtOngb62ICw1Amq0WWlabopmDOBVpO7_FRxOHSMD9Y6QJJU5Kgwydh9ZPXpXp1ZUjp8a59uqjH18JOumsPABJionwr6ubtt50d9klk1X42JhzJVaynz_BWpXwCNI-9xX2wIrBjAl-5icAH-gB2TX9YSsM4CvIm50Pimar6knC0e_6RY22Q2mGqXGLvq3tiKjkzgYq43YLuHH6H6WceJO9qKm7l-iNyme5-UcbWUlq-XL-E7t7FQF3fjlNmHQgVLBIuSNurxuinIvWWtQ2ByxLO0zsocYUKmMgViMB2hISt8vKjaanCFdRvpqgAy9Q2TQx9eYmsHLYZHdof6g1H7kuuxLHkkIu263lkuYz9R1r4Zr1Wb-qbeVtuHRJCsfnqMBea2v7sAgdfBIdgTDlDtL52H5QmXi9pnlfzxRDp2cx9hnxH0rDOeXjl91wR857hb_Z_r7-sQ1fgGfkVdn5WBqyMR-upqhPTdcZNLBQpo7H758_uvvn5ufsjPwCPkBsT3gqmKbqHxYERFwBK_wp8WcH-BfE7xEfp4gJFnFkUnNyNj76cM_) — which is itself a live example of the thing, rendered entirely from its URL.
